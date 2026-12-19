@@ -1,0 +1,6 @@
+{
+  "name": "Naam Jap Counter",
+  "description": "A calm, devotional, and responsive Naam Jap & Mala counter with daily goals, gentle streaks, history charts, multilingual support (English, Marathi, Hindi), guest mode, and optional cloud backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

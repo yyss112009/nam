@@ -1,0 +1,350 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user preferences and aggregate summary counters stored under /users/{userId}. No unnecessary PII (no email/phone/address) is stored.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "devotional"]
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "mr", "hi"]
+        },
+        "malaSize": {
+          "type": "number"
+        },
+        "dailyGoalDefault": {
+          "type": "number"
+        },
+        "soundEnabled": {
+          "type": "boolean"
+        },
+        "vibrationEnabled": {
+          "type": "boolean"
+        },
+        "bgBlurLevel": {
+          "type": "number"
+        },
+        "activeMantraId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "allTimeCount": {
+          "type": "number"
+        },
+        "completedMalas": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "theme",
+        "language",
+        "malaSize",
+        "dailyGoalDefault",
+        "soundEnabled",
+        "vibrationEnabled",
+        "bgBlurLevel",
+        "activeMantraId",
+        "allTimeCount",
+        "completedMalas",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Mantra": {
+      "title": "Mantra",
+      "description": "A user's Naam or Mantra item stored under /users/{userId}/mantras/{mantraId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "nativeName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "isArchived": {
+          "type": "boolean"
+        },
+        "totalCount": {
+          "type": "number"
+        },
+        "completedMalas": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "nativeName",
+        "description",
+        "isArchived",
+        "totalCount",
+        "completedMalas",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyProgress": {
+      "title": "DailyProgress",
+      "description": "Aggregated chanting count and completed malas per local date and mantra under /users/{userId}/dailyProgress/{progressId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mantraId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "localDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "totalCount": {
+          "type": "number"
+        },
+        "completedMalas": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "mantraId",
+        "localDate",
+        "totalCount",
+        "completedMalas",
+        "updatedAt"
+      ]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "Daily or longer-term chanting goal stored under /users/{userId}/goals/{goalId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mantraId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "period": {
+          "type": "string",
+          "enum": ["daily", "weekly", "monthly", "custom"]
+        },
+        "targetCount": {
+          "type": "number"
+        },
+        "startDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "endDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "mantraId",
+        "title",
+        "period",
+        "targetCount",
+        "startDate",
+        "endDate",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JapSession": {
+      "title": "JapSession",
+      "description": "Recorded chanting session stored under /users/{userId}/sessions/{sessionId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mantraId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "localDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "startedAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "endedAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "count": {
+          "type": "number"
+        },
+        "completedMalas": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "mantraId",
+        "localDate",
+        "startedAt",
+        "endedAt",
+        "count",
+        "completedMalas",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user preferences and aggregate practice counts."
+    },
+    "/users/{userId}/mantras/{mantraId}": {
+      "schema": { "$ref": "#/entities/Mantra" },
+      "description": "Owner-only collection of Naam/Mantra entries."
+    },
+    "/users/{userId}/dailyProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/DailyProgress" },
+      "description": "Owner-only daily progress aggregates keyed by local date and mantra."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/Goal" },
+      "description": "Owner-only chanting goals."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/JapSession" },
+      "description": "Owner-only chanting session logs."
+    }
+  }
+}
